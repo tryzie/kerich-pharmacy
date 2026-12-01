@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Static site generator for the Kerich Pharmaceuticals performance demo.
 
-Reads data/products.json and src/ (CSS + JS) and writes a complete static site to docs/
+Reads data/products.json and src/ (CSS + JS) and writes a complete static site to the repository root
 (served by GitHub Pages). No dependencies beyond the Python 3 standard library.
 
     python3 tools/build.py            # BASE defaults to /kerich-pharmacy
@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
+DOCS = ROOT  # the site is served from the repository root
 BASE = os.environ.get("BASE", "/kerich-pharmacy").rstrip("/")
 SITE_URL = os.environ.get("SITE_URL", "https://tryzie.github.io") + BASE
 

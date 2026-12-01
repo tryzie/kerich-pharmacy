@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download each product image once and convert it to small WebP files.
 
-Writes docs/img/p/<id>-300.webp (grids) and docs/img/p/<id>-600.webp (product page).
+Writes img/p/<id>-300.webp (grids) and img/p/<id>-600.webp (product page).
 Skips images already converted, so it is safe to re-run. Needs ImageMagick (`convert`).
 Runs with low concurrency on purpose: the live host hits its resource limit easily.
 """
@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs/img/p"
+OUT = ROOT / "img/p"
 WORKERS = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 
 

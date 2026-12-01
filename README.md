@@ -1,7 +1,7 @@
 # Kerich Pharmaceuticals: fast rebuild demo
 
 A static, performance-first rebuild of [kerichpharmacy.co.ke](https://kerichpharmacy.co.ke), made to show
-how much faster the shop can be. It is hosted on GitHub Pages from the `docs/` folder.
+how much faster the shop can be. It is hosted on GitHub Pages from the repository root (Settings → Pages → `main`, `/ (root)`).
 
 The demo is marked `noindex` and `robots.txt` blocks crawlers, so it never competes with the live site in Google.
 
@@ -41,7 +41,7 @@ Requirements: Python 3.12+ and ImageMagick.
 ```bash
 python3 tools/fetch_catalog.py raw/     # raw/ holds pN.json pages from /wp-json/wc/store/v1/products
 python3 tools/fetch_images.py 1         # download + convert product images (1 worker: be gentle with the host)
-python3 tools/build.py                  # writes docs/
+python3 tools/build.py                  # writes the site into the repo root
 ```
 
 Set `BASE=/` when serving from a domain root instead of `/kerich-pharmacy`.
